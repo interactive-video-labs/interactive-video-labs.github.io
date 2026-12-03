@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a22">
+    <meta
+      name="description"
+      content="Build cue-driven, adaptive video experiences with Interactive Video Labs' open-source SDKs."
+    >
+    <title>Interactive Video Labs — Make every video a journey</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#demos">Demos</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Explore the core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Open-source tools for better learning</p>
+          <h1>Make every video<br>a <span>journey.</span></h1>
+          <p class="hero-description">
+            Turn passive lessons into interactive experiences. Add timed prompts,
+            learner choices, and branching video paths with a toolkit built for the web.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demos">See what you can build <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://github.com/interactive-video-labs/docs">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note">Framework-friendly · Open source · Built to be extended</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="play-card">
+            <span class="play-icon"></span>
+            <span class="play-caption">YOUR LESSON, THEIR PATH</span>
+            <span class="timeline"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="floating-tag tag-cue">CUE DETECTED <b>00:18</b></span>
+          <span class="floating-tag tag-choice"><b>↗</b> Choose your next step</span>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✳</span>
+        </div>
+      </section>
+
+      <section class="how-section section-wrap" id="how-it-works">
+        <div class="section-heading">
+          <p class="eyebrow">A video that listens</p>
+          <h2>One lesson. More ways to learn.</h2>
+          <p>Give viewers a say in what happens next, without sending them away from the video.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <span class="step-icon" aria-hidden="true">◷</span>
+            <h3>Add a cue</h3>
+            <p>Set an interaction at a timestamp or use subtitle cues to find the right moment.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <span class="step-icon" aria-hidden="true">⌘</span>
+            <h3>Invite a choice</h3>
+            <p>Pause for a quiz, a question, or a choice that adapts the lesson to the viewer.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <span class="step-icon" aria-hidden="true">↗</span>
+            <h3>Branch the journey</h3>
+            <p>Switch to a relevant clip, remember decisions, and continue the lesson seamlessly.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="demos-section" id="demos">
+        <div class="section-wrap">
+          <div class="section-heading demo-heading">
+            <div>
+              <p class="eyebrow">A first look</p>
+              <h2>Press play. Explore the pieces.</h2>
+            </div>
+            <p>These sample clips show the building blocks for a branching lesson. Use the player controls to explore each one.</p>
+          </div>
+          <div class="demo-grid">
+            <article class="demo-card demo-featured">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline aria-label="Sample lesson video">
+                  <source src="assets/sample-video.mp4" type="video/mp4">
+                  Your browser does not support HTML video.
+                </video>
+                <span class="video-label">01 / THE LESSON</span>
+              </div>
+              <div class="demo-info">
+                <div><h3>Start with a lesson</h3><p>The main video that sets the scene for an interactive experience.</p></div>
+                <span class="demo-arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+            <article class="demo-card">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline aria-label="Sample interaction video one">
+                  <source src="assets/sample-interaction-1.mp4" type="video/mp4">
+                  Your browser does not support HTML video.
+                </video>
+                <span class="video-label">02 / A BRANCH</span>
+              </div>
+              <div class="demo-info">
+                <div><h3>Offer another path</h3><p>Branch to a focused clip when a learner wants to go deeper.</p></div>
+                <span class="demo-arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+            <article class="demo-card">
+              <div class="video-frame">
+                <video controls preload="metadata" playsinline aria-label="Sample interaction video two">
+                  <source src="assets/sample-interaction-2.mp4" type="video/mp4">
+                  Your browser does not support HTML video.
+                </video>
+                <span class="video-label">03 / ANOTHER BRANCH</span>
+              </div>
+              <div class="demo-info">
+                <div><h3>Keep the lesson moving</h3><p>Return from a branch and carry on with the main experience.</p></div>
+                <span class="demo-arrow" aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="quickstart-section section-wrap">
+        <div class="quickstart-copy">
+          <p class="eyebrow">Start building</p>
+          <h2>Bring your own framework.</h2>
+          <p>The core engine is framework-agnostic. Install it, add a player, and build your first cue-driven experience.</p>
+          <a class="text-link" href="https://github.com/interactive-video-labs/interactive-video-core">Explore the core SDK <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="code-card" aria-label="Install command">
+          <div class="code-top"><span></span><span></span><span></span><small>TERMINAL</small></div>
+          <pre><code><span class="code-muted">$</span> pnpm add @interactive-video-labs/core</code></pre>
+          <p><span class="code-check" aria-hidden="true">✓</span> Works with React, Vue, Angular, Svelte, or plain JavaScript.</p>
+        </div>
+      </section>
+
+      <section class="ecosystem-section" id="ecosystem">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Pick your tools</p>
+            <h2>One engine. Your stack.</h2>
+            <p>Start with the core or use a wrapper that feels at home in your app.</p>
+          </div>
+          <div class="ecosystem-grid">
+            <a class="ecosystem-card" href="https://github.com/interactive-video-labs/interactive-video-core">
+              <span class="ecosystem-icon">JS</span><span><b>Core engine</b><small>TypeScript · JavaScript</small></span><span class="card-arrow">↗</span>
+            </a>
+            <a class="ecosystem-card" href="https://github.com/interactive-video-labs/interactive-video-react-wrapper">
+              <span class="ecosystem-icon">⚛</span><span><b>React</b><small>Declarative components</small></span><span class="card-arrow">↗</span>
+            </a>
+            <a class="ecosystem-card" href="https://github.com/interactive-video-labs/interactive-video-vue-wrapper">
+              <span class="ecosystem-icon">V</span><span><b>Vue</b><small>Vue 3 component</small></span><span class="card-arrow">↗</span>
+            </a>
+            <a class="ecosystem-card" href="https://github.com/interactive-video-labs/interactive-video-angular-wrapper">
+              <span class="ecosystem-icon">A</span><span><b>Angular</b><small>Typed component wrapper</small></span><span class="card-arrow">↗</span>
+            </a>
+            <a class="ecosystem-card" href="https://github.com/interactive-video-labs/interactive-video-svelte-wrapper">
+              <span class="ecosystem-icon">S</span><span><b>Svelte</b><small>Reactive component</small></span><span class="card-arrow">↗</span>
+            </a>
+            <a class="ecosystem-card" href="https://github.com/interactive-video-labs/docs">
+              <span class="ecosystem-icon">⌘</span><span><b>Documentation</b><small>Guides and API reference</small></span><span class="card-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="community-section section-wrap">
+        <div>
+          <p class="eyebrow">Built in the open</p>
+          <h2>Help shape what comes next.</h2>
+          <p>Try the SDKs, share an idea, report a bug, or help make interactive learning better for everyone.</p>
+        </div>
+        <a class="button button-primary" href="https://github.com/interactive-video-labs">Visit us on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
