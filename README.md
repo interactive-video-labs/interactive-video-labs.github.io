@@ -22,6 +22,15 @@ python -m http.server 8000
 
 Then open [http://localhost:8000](http://localhost:8000) in your browser.
 
+## Documentation
+
+- Browse the [website documentation hub](docs/) for concepts, quick starts,
+  cue configuration, integrations, persistence, analytics, and accessibility.
+- Read the [contributor guide](docs/contributing.md) before proposing website
+  or documentation changes.
+- For the core API and complete examples, see the
+  [core SDK README](https://github.com/interactive-video-labs/interactive-video-core#readme).
+
 ## Repositories
 
 - [Core engine](https://github.com/interactive-video-labs/interactive-video-core)
