@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Use Interactive Video Labs player events responsibly in application analytics.">
+    <title>Player Events and Analytics | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../">Home</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Guide · Observability</p>
+        <h1>Player events and analytics.</h1>
+        <p>The core player exposes lifecycle and interaction events so an application can observe what is happening during a lesson. The organization overview lists these event names:</p>
+
+        <table>
+          <thead><tr><th>Event</th><th>When it is useful</th></tr></thead>
+          <tbody>
+            <tr><td><code>PLAYER_LOADED</code></td><td>The player has initialized.</td></tr>
+            <tr><td><code>VIDEO_STARTED</code></td><td>Playback begins.</td></tr>
+            <tr><td><code>VIDEO_PAUSED</code></td><td>Playback pauses.</td></tr>
+            <tr><td><code>VIDEO_ENDED</code></td><td>The lesson video ends.</td></tr>
+            <tr><td><code>CUE_TRIGGERED</code></td><td>A configured cue is reached.</td></tr>
+            <tr><td><code>INTERACTION_COMPLETED</code></td><td>The viewer completes an interaction.</td></tr>
+            <tr><td><code>ERROR</code></td><td>The player reports an error.</td></tr>
+          </tbody>
+        </table>
+        <p>Use the event hooks documented by the <a href="https://github.com/interactive-video-labs/interactive-video-core#readme">core SDK</a> to connect player activity to your application's telemetry. Check the current API reference for event payloads and subscription methods; avoid depending on undocumented payload fields.</p>
+
+        <h2>What to measure</h2>
+        <p>Start with questions that help improve the lesson: whether viewers reach a checkpoint, which branches are selected, where playback stops, and whether player errors occur. Keep the measurements proportional to those questions.</p>
+        <p>Player events and learner decisions serve different purposes. Events describe playback or interaction lifecycle; a decision adapter records viewer responses. Do not treat an event log as a substitute for the persistence behavior your application needs.</p>
+
+        <h2>Privacy and consent</h2>
+        <ul>
+          <li>Tell viewers what activity is collected and why.</li>
+          <li>Avoid sending free-text answers, personal data, or credentials to analytics unless your product has a clear lawful basis and appropriate safeguards.</li>
+          <li>Limit retention and access according to your organization's data policy.</li>
+          <li>Handle telemetry failures separately from video playback so analytics outages do not silently become lesson failures.</li>
+        </ul>
+        <p>For stored responses, see <a href="decision-persistence.html">decision persistence</a>.</p>
+        <a class="doc-back-link" href="index.html">← Back to documentation</a>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IV</span><span>Interactive Video Labs</span></a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
