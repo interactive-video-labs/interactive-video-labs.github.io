@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Choose the Interactive Video Labs integration for your JavaScript framework.">
+    <title>Framework Integrations | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../">Home</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Guide · Framework integrations</p>
+        <h1>Choose a framework integration.</h1>
+        <p>The core player is framework-agnostic: it can be used directly in a JavaScript application. If you prefer framework-specific components, Interactive Video Labs publishes wrappers that build on the core package.</p>
+
+        <table>
+          <thead><tr><th>Framework</th><th>Package</th><th>Repository</th></tr></thead>
+          <tbody>
+            <tr><td>React</td><td><code>@interactive-video-labs/react</code></td><td><a href="https://github.com/interactive-video-labs/interactive-video-react-wrapper">React wrapper</a></td></tr>
+            <tr><td>Vue 3</td><td><code>@interactive-video-labs/vue</code></td><td><a href="https://github.com/interactive-video-labs/interactive-video-vue-wrapper">Vue wrapper</a></td></tr>
+            <tr><td>Angular</td><td><code>@interactive-video-labs/angular</code></td><td><a href="https://github.com/interactive-video-labs/interactive-video-angular-wrapper">Angular wrapper</a></td></tr>
+            <tr><td>Svelte</td><td><code>@interactive-video-labs/svelte</code></td><td><a href="https://github.com/interactive-video-labs/interactive-video-svelte-wrapper">Svelte wrapper</a></td></tr>
+          </tbody>
+        </table>
+
+        <p>Each wrapper depends on the core package. For example, install the React packages with:</p>
+        <pre><code>pnpm add @interactive-video-labs/react @interactive-video-labs/core</code></pre>
+        <p>For Vue, Angular, or Svelte, replace the wrapper package with the corresponding package from the table.</p>
+
+        <h2>Which should I use?</h2>
+        <ul>
+          <li>Use the <strong>core SDK</strong> when you want direct control, use plain JavaScript, or have a framework without a dedicated wrapper.</li>
+          <li>Use a <strong>framework wrapper</strong> when you want to integrate player setup with your framework's component and lifecycle patterns.</li>
+          <li>Keep cue configuration and lesson data independent from presentation where practical, so the same lesson can be reused by different clients.</li>
+        </ul>
+        <p>Wrapper APIs can evolve independently. Follow the setup instructions in the specific wrapper repository and check its compatibility requirements before upgrading.</p>
+        <p>See the <a href="quick-start.html">quick start</a> for the core, or browse all <a href="https://github.com/interactive-video-labs?tab=repositories">organization repositories</a>.</p>
+        <a class="doc-back-link" href="index.html">← Back to documentation</a>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IV</span><span>Interactive Video Labs</span></a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

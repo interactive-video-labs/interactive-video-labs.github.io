@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Build a branching interactive video lesson with the Interactive Video Labs Angular wrapper.">
+    <title>Angular Sample Lesson | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../../">Home</a>
+        <a href="../index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-angular-wrapper">Angular wrapper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Sample lesson · Angular</p>
+        <h1>Build a branching lesson with Angular.</h1>
+        <p>This example uses the standalone <code>InteractiveVideoComponent</code> from the Angular wrapper. The lesson video pauses at one cue and offers two branch clips.</p>
+
+        <h2>Install</h2>
+        <p>In an existing Angular app, install the wrapper and core packages:</p>
+        <pre><code>npm install @interactive-video-labs/angular @interactive-video-labs/core</code></pre>
+
+        <h2>Add the lesson component</h2>
+        <pre><code>import { Component } from '@angular/core';
+import {
+  InteractiveVideoComponent,
+  type CuePoint,
+} from '@interactive-video-labs/angular';
+
+@Component({
+  selector: 'app-interactive-lesson',
+  standalone: true,
+  imports: [InteractiveVideoComponent],
+  template: `
+    &lt;iv-interactive-video
+      [videoUrl]="videoUrl"
+      [cues]="cues"
+    &gt;&lt;/iv-interactive-video&gt;
+  `,
+})
+export class InteractiveLessonComponent {
+  readonly videoUrl =
+    'https://interactive-video-labs.github.io/assets/sample-video.mp4';
+
+  readonly cues: CuePoint[] = [
+    {
+      id: 'choose-a-path',
+      time: 5,
+      label: 'Choose a path',
+      payload: {
+        interaction: {
+          type: 'choice-video-segment-change',
+          title: 'Choose your path',
+          description: 'Pick the example you want to explore.',
+          question: 'Which walkthrough would you like?',
+          options: [
+            {
+              level: 'Example one',
+              video:
+                'https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4',
+            },
+            {
+              level: 'Example two',
+              video:
+                'https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4',
+            },
+          ],
+        },
+      },
+    },
+  ];
+}</code></pre>
+
+        <p>This uses Angular's standalone component imports. For event outputs, decision adapters, and live-session inputs, see the <a href="https://github.com/interactive-video-labs/interactive-video-angular-wrapper#readme">Angular wrapper README</a>.</p>
+        <a class="doc-back-link" href="../index.html#sample-lessons">← Back to sample lessons</a>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

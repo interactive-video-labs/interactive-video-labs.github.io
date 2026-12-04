@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Preview the Interactive Video Labs sample lesson and branching video clips.">
+    <title>Explore Sample Videos | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../">Home</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Guide · Sample media</p>
+        <h1>Explore the sample videos.</h1>
+        <p>The homepage includes three MP4 files so you can preview the media used in a branching lesson. The clips are individual assets; the homepage's native video controls let you play them, but the page does not itself run an interactive lesson. Cues and branch transitions are configured with the core SDK.</p>
+
+        <table>
+          <thead><tr><th>File</th><th>Role in the example</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../assets/sample-video.mp4">sample-video.mp4</a></td><td>Main lesson video.</td></tr>
+            <tr><td><a href="../assets/sample-interaction-1.mp4">sample-interaction-1.mp4</a></td><td>Example clip for one interaction path.</td></tr>
+            <tr><td><a href="../assets/sample-interaction-2.mp4">sample-interaction-2.mp4</a></td><td>Example clip for another interaction path.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Preview them</h2>
+        <p>Open the <a href="../">homepage</a> and use the controls on each video card. For a local preview, run a web server from the repository root:</p>
+        <pre><code>python -m http.server 8000</code></pre>
+        <p>Then visit <code>http://localhost:8000</code>. Serving the site over HTTP keeps the video URLs relative to the page and avoids <code>file://</code> browser restrictions.</p>
+
+        <h2>Use them in a player</h2>
+        <p>The core SDK's cue configuration can refer to video URLs for branch options. When using these files in your own lesson, point to their deployed URLs or serve copies from your application. Configure the cue and interaction in the player; having the clips available by URL alone does not create a branch.</p>
+        <p>See the <a href="quick-start.html">quick start</a> and the <a href="https://github.com/interactive-video-labs/interactive-video-core/tree/main/examples">core SDK example</a> for a working player setup.</p>
+
+        <h2>Adding or replacing media</h2>
+        <ul>
+          <li>Keep filenames and paths in sync with any references in the homepage and lesson configuration.</li>
+          <li>Check that the encoded video plays in a modern browser and includes captions when the spoken content needs them.</li>
+          <li>Avoid autoplaying sound; let viewers start and control playback.</li>
+        </ul>
+        <a class="doc-back-link" href="index.html">← Back to documentation</a>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IV</span><span>Interactive Video Labs</span></a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

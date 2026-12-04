@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Install the Interactive Video Labs core SDK and initialize a player.">
+    <title>Core SDK Quick Start | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../">Home</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Guide · Getting started</p>
+        <h1>Quick start with the core SDK.</h1>
+        <p>The core package provides a framework-agnostic TypeScript player. This short guide gets the package into an existing JavaScript application and points to the maintained example for the complete API.</p>
+
+        <h2>1. Install the package</h2>
+        <p>Use the package manager already used by your project:</p>
+        <pre><code>pnpm add @interactive-video-labs/core</code></pre>
+        <pre><code>npm install @interactive-video-labs/core</code></pre>
+        <pre><code>yarn add @interactive-video-labs/core</code></pre>
+
+        <h2>2. Add a player container</h2>
+        <p>The player needs a DOM element in which to initialize:</p>
+        <pre><code>&lt;div id="player-container"&gt;&lt;/div&gt;</code></pre>
+
+        <h2>3. Initialize the player</h2>
+        <p>Create the player with a video URL, cues, and a decision adapter:</p>
+        <pre><code>import {
+  IVLabsPlayer,
+  LocalStorageDecisionAdapter,
+} from '@interactive-video-labs/core';
+
+const player = new IVLabsPlayer('player-container', {
+  videoUrl: 'https://interactive-video-labs.github.io/assets/sample-video.mp4',
+  decisionAdapter: new LocalStorageDecisionAdapter(),
+  cues: [
+    {
+      id: 'welcome',
+      time: 2,
+      label: 'Welcome',
+      payload: { message: 'Welcome to the lesson!' },
+    },
+  ],
+});
+
+player.init();</code></pre>
+        <p>Use a video URL that is reachable by the application hosting the player. The core SDK README includes a fuller example with choice, text, and video-segment interactions.</p>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Read <a href="concepts.html">interactive video concepts</a> before designing a lesson.</li>
+          <li>Learn how to <a href="cues-and-interactions.html">configure cues and interactions</a>.</li>
+          <li>Choose an adapter in <a href="decision-persistence.html">decision persistence</a>.</li>
+          <li>Explore the <a href="https://github.com/interactive-video-labs/interactive-video-core#readme">core SDK README and examples</a>.</li>
+        </ul>
+        <a class="doc-back-link" href="index.html">← Back to documentation</a>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IV</span><span>Interactive Video Labs</span></a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

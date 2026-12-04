@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Choose a decision adapter and understand playback progress persistence.">
+    <title>Decision Persistence | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../">Home</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Guide · Persistence</p>
+        <h1>Decision storage and playback progress.</h1>
+        <p>The core SDK uses a <code>DecisionAdapter</code> to record and retrieve responses to interactions. Select an adapter based on where the experience runs and how long decisions need to remain available.</p>
+
+        <table>
+          <thead><tr><th>Adapter</th><th>Storage</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td><code>InMemoryDecisionAdapter</code></td><td>In memory for the current page session</td><td>Demos or temporary decisions.</td></tr>
+            <tr><td><code>LocalStorageDecisionAdapter</code></td><td>Browser local storage</td><td>Remembering choices on the same browser and site origin.</td></tr>
+            <tr><td><code>RemoteApiDecisionAdapter</code></td><td>A JSON API you operate</td><td>Server-side storage shared across sessions or devices.</td></tr>
+          </tbody>
+        </table>
+        <p>Pass the chosen adapter to the player configuration. The <a href="quick-start.html">quick start</a> shows a local-storage example.</p>
+
+        <h2>Remote API behavior</h2>
+        <p>The core README documents default decision endpoints as <code>GET|POST|DELETE /sessions/{sessionId}/decisions</code> and playback progress endpoints as <code>GET|PUT /sessions/{sessionId}/progress</code>, relative to the configured <code>baseUrl</code>. Endpoint paths can be customized. See the <a href="https://github.com/interactive-video-labs/interactive-video-core#readme">core SDK README</a> for request and response shapes and the <code>RemoteApiDecisionAdapter</code> options.</p>
+        <p>The adapter exposes methods for reading and saving progress; it does not automatically seek the player or periodically save progress. The host application decides when to restore a position and when to persist it. Configure error handling for rejected requests rather than treating a failed sync as a successful save.</p>
+
+        <h2>Privacy and reliability</h2>
+        <ul>
+          <li>Choose where learner decisions are stored deliberately and explain that behavior to users.</li>
+          <li>Do not put secrets or sensitive learner information in browser local storage.</li>
+          <li>For remote storage, authenticate requests using your application's established credential flow; do not hard-code credentials in public client-side code.</li>
+          <li>Decide what should happen when offline or when a request fails. Do not assume an in-memory adapter provides durable storage.</li>
+          <li>Provide a way to clear stored decisions when the product's data policy requires it.</li>
+        </ul>
+        <p>Continue to <a href="events-and-analytics.html">events and analytics</a>.</p>
+        <a class="doc-back-link" href="index.html">← Back to documentation</a>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IV</span><span>Interactive Video Labs</span></a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
