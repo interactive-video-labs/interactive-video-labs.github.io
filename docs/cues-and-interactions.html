@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Configure timeline cues and interactive video prompts.">
+    <title>Cues and Interactions | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../">Home</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Guide · Lesson authoring</p>
+        <h1>Cues and interactions.</h1>
+        <p>A cue associates a point in the lesson timeline with a payload. When the player reaches a cue, the payload can describe an interaction to show the viewer. Application code supplies the cue configuration to the core player.</p>
+
+        <h2>Cue shape</h2>
+        <p>A cue commonly includes a stable <code>id</code>, a <code>time</code> in seconds, a human-readable <code>label</code>, and a <code>payload</code>. For example:</p>
+        <pre><code>const cues = [
+  {
+    id: 'check-understanding',
+    time: 12,
+    label: 'Check understanding',
+    payload: {
+      interaction: {
+        type: 'choice',
+        title: 'Quick question',
+        question: 'Which option best describes the topic?',
+        options: ['Option A', 'Option B'],
+      },
+    },
+  },
+];</code></pre>
+        <p>Refer to the <a href="https://github.com/interactive-video-labs/interactive-video-core#readme">core SDK README</a> for the supported types and exact payload options.</p>
+
+        <h2>Interaction patterns</h2>
+        <ul>
+          <li><strong>Choice or quiz:</strong> Present answer options. The core README demonstrates a <code>choice</code> interaction with a <code>correctAnswer</code>.</li>
+          <li><strong>Text response:</strong> Ask the viewer for a text answer with the <code>text</code> interaction type.</li>
+          <li><strong>Video branch:</strong> Use <code>choice-video-segment-change</code> when choices should point to video URLs. Its options use a <code>level</code> and a <code>video</code> URL.</li>
+          <li><strong>Custom payload:</strong> A cue can carry application-defined data when no built-in interaction is needed.</li>
+        </ul>
+
+        <h2>Branch example</h2>
+        <p>The following illustrates the documented branching payload shape. Replace the URLs with clips available to your application:</p>
+        <pre><code>{
+  id: 'choose-a-path',
+  time: 20,
+  label: 'Choose a path',
+  payload: {
+    interaction: {
+      type: 'choice-video-segment-change',
+      title: 'Choose your path',
+      question: 'Which walkthrough would you like?',
+      options: [
+        { level: 'Introduction', video: '/media/intro.mp4' },
+        { level: 'Advanced', video: '/media/advanced.mp4' },
+      ],
+    },
+  },
+}</code></pre>
+
+        <h2>Authoring tips</h2>
+        <ul>
+          <li>Place a cue where the viewer has enough context to make a decision.</li>
+          <li>Make each option's outcome clear before the viewer chooses.</li>
+          <li>Use stable cue IDs so decisions and logs are easier to interpret.</li>
+          <li>Test cue timing with the actual encoded video; editing or replacing media can shift the intended moment.</li>
+          <li>The core also supports subtitle-based cue generation; consult its current README for implementation details.</li>
+        </ul>
+        <p>Continue with <a href="decision-persistence.html">decision persistence</a>.</p>
+        <a class="doc-back-link" href="index.html">← Back to documentation</a>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">IV</span><span>Interactive Video Labs</span></a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
