@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Build a branching interactive video lesson with plain JavaScript and the Interactive Video Labs core SDK.">
+    <title>Plain JavaScript Sample Lesson | Interactive Video Labs</title>
+    <link rel="stylesheet" href="../../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../" aria-label="Interactive Video Labs home">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="../../">Home</a>
+        <a href="../index.html">Documentation</a>
+        <a class="nav-cta" href="https://github.com/interactive-video-labs/interactive-video-core">Core SDK <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="section-wrap doc-article">
+        <p class="eyebrow">Sample lesson · Plain JavaScript</p>
+        <h1>Build a branching lesson with plain JavaScript.</h1>
+        <p>This example uses the core player directly, with no framework wrapper. It starts a lesson video and offers two video branches at a cue.</p>
+
+        <h2>Install</h2>
+        <p>In an existing JavaScript project with npm package resolution, install the core package:</p>
+        <pre><code>npm install @interactive-video-labs/core</code></pre>
+        <p>Add a player container to the page:</p>
+        <pre><code>&lt;div id="lesson-player"&gt;&lt;/div&gt;</code></pre>
+
+        <h2>Configure the lesson</h2>
+        <pre><code>import {
+  IVLabsPlayer,
+  InMemoryDecisionAdapter,
+} from '@interactive-video-labs/core';
+
+const videoUrl =
+  'https://interactive-video-labs.github.io/assets/sample-video.mp4';
+
+const cues = [
+  {
+    id: 'choose-a-path',
+    time: 5,
+    label: 'Choose a path',
+    payload: {
+      interaction: {
+        type: 'choice-video-segment-change',
+        title: 'Choose your path',
+        description: 'Pick the example you want to explore.',
+        question: 'Which walkthrough would you like?',
+        options: [
+          {
+            level: 'Example one',
+            video:
+              'https://interactive-video-labs.github.io/assets/sample-interaction-1.mp4',
+          },
+          {
+            level: 'Example two',
+            video:
+              'https://interactive-video-labs.github.io/assets/sample-interaction-2.mp4',
+          },
+        ],
+      },
+    },
+  },
+];
+
+const player = new IVLabsPlayer('lesson-player', {
+  videoUrl,
+  cues,
+  decisionAdapter: new InMemoryDecisionAdapter(),
+});
+
+player.init();</code></pre>
+
+        <p>The in-memory adapter keeps decisions for the current page session. See the <a href="../decision-persistence.html">decision persistence guide</a> to choose a different adapter.</p>
+        <p>The package import expects your JavaScript project to resolve npm packages. For a no-build HTML example, see the core repository's <a href="https://github.com/interactive-video-labs/interactive-video-core/tree/main/examples">plain HTML example</a>.</p>
+        <a class="doc-back-link" href="../index.html#sample-lessons">← Back to sample lessons</a>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">IV</span>
+        <span>Interactive Video Labs</span>
+      </a>
+      <p>Open tools for more engaging video experiences.</p>
+      <a href="https://github.com/interactive-video-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
